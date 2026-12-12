@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova — Product analytics for teams that ship</title>
+<meta name="description" content="Nova turns product events into plain answers. See which features drive retention, revenue and churn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ── Nav ─────────────────────────────────────────────── -->
+<header class="site-nav" id="siteNav">
+  <div class="container nav-row">
+    <a class="logo" href="#" aria-label="Nova home">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 20V4l16 16V4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      nova
+    </a>
+
+    <nav class="menu" id="menu" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#metrics">Why Nova</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="#pricing">Sign in</a>
+      <a class="btn btn-sm" href="#pricing">Start free</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ── Hero ──────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="badge"><span class="live"></span> v2.4 — session replay is live</p>
+
+        <h1>Know which feature <span class="hl">actually moves revenue.</span></h1>
+
+        <p class="sub">Nova turns raw product events into plain answers: who sticks, what they use, and where they quietly leave. No data team required.</p>
+
+        <form class="signup" id="signup" novalidate>
+          <label class="sr-only" for="email">Work email</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
+                 placeholder="you@company.com" aria-describedby="formNote" required>
+          <button class="btn" type="submit">Start free</button>
+        </form>
+        <p class="form-note" id="formNote" role="status">Free for 14 days · No credit card · Cancel anytime</p>
+
+        <div class="trust">
+          <p>Used by product teams at</p>
+          <ul>
+            <li>Sundial</li><li>Marcato</li><li>Fieldnote</li><li>Kite&amp;Co</li><li>Ostro</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Product shot built from plain HTML/CSS -->
+      <div class="shot reveal" aria-hidden="true">
+        <div class="shot-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url">app.nova.dev/insights</span>
+        </div>
+        <div class="shot-body">
+          <div class="shot-side">
+            <span class="s-logo"></span>
+            <span class="s-item is-on"></span>
+            <span class="s-item"></span>
+            <span class="s-item"></span>
+            <span class="s-item short"></span>
+          </div>
+          <div class="shot-main">
+            <div class="shot-head">
+              <div>
+                <b>Retention</b>
+                <small>last 30 days</small>
+              </div>
+              <span class="pill">Week 4 · 41.2%</span>
+            </div>
+            <div class="chart">
+              <svg viewBox="0 0 320 120" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#c3f53c" stop-opacity=".28"/>
+                    <stop offset="1" stop-color="#c3f53c" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 96 L40 82 L80 88 L120 66 L160 72 L200 48 L240 54 L280 30 L320 36 L320 120 L0 120 Z" fill="url(#fill)"/>
+                <path d="M0 96 L40 82 L80 88 L120 66 L160 72 L200 48 L240 54 L280 30 L320 36"
+                      fill="none" stroke="#c3f53c" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              </svg>
+            </div>
+            <div class="shot-cards">
+              <div><small>Activated</small><b>2,481</b><em class="up">+12.4%</em></div>
+              <div><small>Weekly active</small><b>8,920</b><em class="up">+6.1%</em></div>
+              <div><small>Churn risk</small><b>134</b><em class="down">−3.8%</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ──────────────────────────────────────── -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">Features</p>
+        <h2>Four surfaces, one model of your product.</h2>
+        <p class="sec-sub">Everything reads from the same event stream, so a number never contradicts another screen.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature reveal">
+          <svg viewBox="0 0 24 24" class="fi" aria-hidden="true"><path d="M3 17l5-5 4 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <h3>Funnels that explain themselves</h3>
+          <p>Each drop-off is annotated with the last thing the user saw. No warehouse queries, no SQL.</p>
+        </article>
+
+        <article class="feature reveal">
+          <svg viewBox="0 0 24 24" class="fi" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <h3>Session replay at 1% sample</h3>
+          <p>Watch real sessions without drowning in footage. Smart sampling keeps the bill predictable.</p>
+        </article>
+
+        <article class="feature reveal">
+          <svg viewBox="0 0 24 24" class="fi" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="14" width="11" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <h3>Cohorts by behaviour</h3>
+          <p>Build a cohort from any event — "invited 3 teammates but never exported" — in two clicks.</p>
+        </article>
+
+        <article class="feature reveal">
+          <svg viewBox="0 0 24 24" class="fi" aria-hidden="true"><path d="M4 20V9M10 20V4M16 20v-7M22 20h-20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <h3>Revenue per feature</h3>
+          <p>Tie usage to plan upgrades and downgrades, so roadmap arguments end with a number.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Metrics ───────────────────────────────────────── -->
+  <section class="section metrics" id="metrics">
+    <div class="container metrics-grid">
+      <div class="metric reveal"><b>41%</b><span>median week-4 retention after switching</span></div>
+      <div class="metric reveal"><b>9 min</b><span>from signup to first insight</span></div>
+      <div class="metric reveal"><b>1.8m</b><span>events ingested per minute, per region</span></div>
+    </div>
+  </section>
+
+  <!-- ── Pricing ───────────────────────────────────────── -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="sec-head center">
+        <p class="kicker">Pricing</p>
+        <h2>Priced per product, not per seat.</h2>
+        <p class="sec-sub">Add the whole team. We only count monthly active users.</p>
+
+        <div class="cycle" role="group" aria-label="Billing cycle">
+          <button type="button" class="cycle-btn is-on" data-cycle="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="cycle-btn" data-cycle="annual" aria-pressed="false">Annual <span>−20%</span></button>
+        </div>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>Starter</h3>
+          <p class="plan-for">For a first product and a small team.</p>
+          <p class="price"><span data-monthly="$19" data-annual="$15">$19</span><small>/mo</small></p>
+          <p class="billed" data-monthly="billed monthly" data-annual="per month, billed annually">billed monthly</p>
+          <ul class="checks">
+            <li>50k monthly events</li>
+            <li>3 teammates</li>
+            <li>Funnels &amp; retention</li>
+            <li>30-day data history</li>
+          </ul>
+          <a class="btn btn-ghost full" href="#signup">Start free</a>
+        </article>
+
+        <article class="plan popular reveal">
+          <p class="tag">Most picked</p>
+          <h3>Growth</h3>
+          <p class="plan-for">For teams shipping every week.</p>
+          <p class="price"><span data-monthly="$49" data-annual="$39">$49</span><small>/mo</small></p>
+          <p class="billed" data-monthly="billed monthly" data-annual="per month, billed annually">billed monthly</p>
+          <ul class="checks">
+            <li>500k monthly events</li>
+            <li>Unlimited teammates</li>
+            <li>Session replay (1%)</li>
+            <li>12-month history</li>
+            <li>Slack alerts</li>
+          </ul>
+          <a class="btn full" href="#signup">Start free</a>
+        </article>
+
+        <article class="plan reveal">
+          <h3>Scale</h3>
+          <p class="plan-for">For products with real volume.</p>
+          <p class="price"><span data-monthly="$149" data-annual="$119">$149</span><small>/mo</small></p>
+          <p class="billed" data-monthly="billed monthly" data-annual="per month, billed annually">billed monthly</p>
+          <ul class="checks">
+            <li>5m monthly events</li>
+            <li>SSO &amp; roles</li>
+            <li>Warehouse sync</li>
+            <li>Custom retention</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn btn-ghost full" href="#signup">Talk to us</a>
+        </article>
+      </div>
+      <p class="fineprint">Prices in USD. Taxes excluded. Annual plans are charged once per year.</p>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ──────────────────────────────────── -->
+  <section class="section quotes">
+    <div class="container quotes-grid">
+      <blockquote class="quote reveal">
+        <p>“We cancelled two dashboards and a weekly report. Nova answered the question in the meeting instead of three days later.”</p>
+        <footer><span class="av">SA</span><div><b>Sara Ahmadi</b><small>Head of Product, Fieldnote</small></div></footer>
+      </blockquote>
+      <blockquote class="quote reveal">
+        <p>“The retention chart paid for the whole plan in the first week. It showed us a feature nobody on the team used.”</p>
+        <footer><span class="av">DM</span><div><b>Daniel Meyer</b><small>Co-founder, Ostro</small></div></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ── FAQ ───────────────────────────────────────────── -->
+  <section class="section" id="faq">
+    <div class="container faq-grid">
+      <div class="sec-head flush">
+        <p class="kicker">FAQ</p>
+        <h2>Before you ask.</h2>
+        <p class="sec-sub">Still stuck? <a class="inline-link" href="#signup">Write to us</a> — a human answers within a day.</p>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>How long does setup take?</summary>
+          <p>Drop the 2 KB snippet in your app and events start flowing in minutes. Our SDKs for React, Vue and plain JS are open source.</p>
+        </details>
+        <details>
+          <summary>Do you store personal data?</summary>
+          <p>No. User IDs are hashed on the client before they leave the browser, and you can mask any field in the SDK config.</p>
+        </details>
+        <details>
+          <summary>Can I self-host?</summary>
+          <p>The Scale plan includes a Docker image for on-prem deployments, with the same API and the same dashboards.</p>
+        </details>
+        <details>
+          <summary>What happens after the trial?</summary>
+          <p>Your data stays for 30 days. Pick a plan and everything continues; otherwise the account pauses and we delete the data.</p>
+        </details>
+        <details>
+          <summary>Is there a discount for startups?</summary>
+          <p>Yes — 50% off Growth for the first year for teams under 10 people and under $1m raised. Email us from your company domain.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ───────────────────────────────────────────── -->
+  <section class="cta">
+    <div class="container cta-inner">
+      <h2>Stop guessing. Start with one question.</h2>
+      <p>Connect your app, open a funnel, and see the first drop-off before your coffee is cold.</p>
+      <div class="cta-actions">
+        <a class="btn btn-lime" href="#signup">Create free account</a>
+        <a class="btn btn-ghost" href="#pricing">Compare plans</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="container foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="#">nova</a>
+      <p>Product analytics for teams that ship.</p>
+    </div>
+    <nav aria-label="Product"><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#">Changelog</a><a href="#">Status</a></nav>
+    <nav aria-label="Company"><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Blog</a><a href="#">Contact</a></nav>
+    <nav aria-label="Legal"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">DPA</a></nav>
+  </div>
+  <div class="container foot-bottom">
+    <p>© <span id="year">2026</span> Nova Analytics Inc.</p>
+    <p class="mono">Demo project — not a real company</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

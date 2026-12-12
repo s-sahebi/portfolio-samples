@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مانا — مدیریت کار تیمی بدون جلسه‌های اضافه</title>
+<meta name="description" content="مانا وظایف، ددلاین‌ها و گزارش‌ها را یک‌جا جمع می‌کند تا تیم شما کمتر جلسه بگذارد و بیشتر تحویل بدهد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+
+<!-- ── Header ─────────────────────────────────────────────── -->
+<header class="site-head" id="siteHead">
+  <div class="container head-row">
+    <a class="logo" href="#" aria-label="مانا، صفحه‌ی اصلی">
+      <span class="logo-mark" aria-hidden="true">م</span>
+      <span class="logo-text">مانا<small>مدیریت کار تیمی</small></span>
+    </a>
+
+    <nav class="menu" id="menu" aria-label="منوی اصلی">
+      <a href="#features">امکانات</a>
+      <a href="#numbers">چرا مانا</a>
+      <a href="#pricing">قیمت‌ها</a>
+      <a href="#faq">سؤالات</a>
+    </nav>
+
+    <div class="head-actions">
+      <a class="btn btn-ghost btn-sm" href="#pricing">ورود</a>
+      <a class="btn btn-sm" href="#signup">شروع رایگان</a>
+      <button class="burger" id="burger" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div class="hero-copy">
+        <p class="badge"><span class="live" aria-hidden="true"></span> نسخه ۳ منتشر شد — تخته‌های سفارشی</p>
+
+        <h1>تیم‌تان کار می‌کند؛<br> بگذارید <em>دیده شود</em>.</h1>
+
+        <p class="lede">مانا وظایف، ددلاین‌ها و گزارش‌ها را در یک تصویر جمع می‌کند. جلسه‌های وضعیت کمتر، تصمیم‌های سریع‌تر، و کسی جا نمی‌ماند.</p>
+
+        <form class="signup" id="signup" novalidate>
+          <label class="sr-only" for="email">ایمیل کاری</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
+                 placeholder="ایمیل کاری شما" aria-describedby="formNote" required>
+          <button class="btn" type="submit">شروع رایگان</button>
+        </form>
+        <p class="form-note" id="formNote" role="status">۱۴ روز رایگان · بدون کارت بانکی · لغو در هر زمان</p>
+
+        <div class="trust">
+          <p>تیم‌هایی که با مانا کار می‌کنند</p>
+          <ul>
+            <li>همراه‌ک</li><li>توسکا</li><li>آرتین‌تک</li><li>پیکسل‌لب</li><li>راه‌بان</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ماکت تخته، فقط با HTML/CSS -->
+      <div class="board reveal" aria-hidden="true">
+        <div class="board-top">
+          <span class="board-title">تخته‌ی تیم محصول</span>
+          <span class="board-people">
+            <i>س</i><i>د</i><i>م</i><i class="more">+۳</i>
+          </span>
+        </div>
+
+        <div class="board-cols">
+          <div class="col">
+            <p class="col-title"><span class="dot dot-gray"></span> در انتظار <b>۴</b></p>
+            <div class="task"><span class="tag tag-blue">طراحی</span><p>صفحه‌ی گزارش ماهانه</p><div class="task-foot"><i>س</i><small>۲ روز مانده</small></div></div>
+            <div class="task"><span class="tag tag-amber">محصول</span><p>بررسی بازخورد بتا</p><div class="task-foot"><i>د</i><small>۵ روز مانده</small></div></div>
+          </div>
+
+          <div class="col">
+            <p class="col-title"><span class="dot dot-amber"></span> در حال انجام <b>۳</b></p>
+            <div class="task task-hot"><span class="tag tag-green">فنی</span><p>اتصال درگاه پرداخت</p><div class="task-foot"><i>م</i><small>امروز</small></div></div>
+            <div class="task"><span class="tag tag-blue">طراحی</span><p>ویرایش تخته در موبایل</p><div class="task-foot"><i>س</i><small>۲ روز مانده</small></div></div>
+          </div>
+
+          <div class="col">
+            <p class="col-title"><span class="dot dot-green"></span> انجام‌شده <b>۹</b></p>
+            <div class="task done"><span class="tag tag-green">فنی</span><p>خروجی CSV گزارش‌ها</p><div class="task-foot"><i>م</i><small>دیروز</small></div></div>
+            <div class="task done"><span class="tag tag-amber">محصول</span><p>راهنمای شروع سریع</p><div class="task-foot"><i>د</i><small>دیروز</small></div></div>
+          </div>
+        </div>
+
+        <div class="board-foot">
+          <span>پیشرفت اسپرینت</span>
+          <div class="progress"><i style="width:68%"></i></div>
+          <b>۶۸٪</b>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Features ─────────────────────────────────────────── -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">امکانات</p>
+        <h2>چهار چیزی که هر روز از آن استفاده می‌کنید.</h2>
+        <p class="sec-sub">بدون منوهای تودرتو و تنظیمات بی‌پایان. هر چیزی که لازم دارید، همان‌جایی است که انتظار دارید.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature reveal">
+          <span class="f-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="5" height="16" rx="1.6"/><rect x="9.75" y="4" width="5" height="11" rx="1.6"/><rect x="16" y="4" width="4.5" height="7" rx="1.6"/></svg>
+          </span>
+          <h3>تخته‌ی وظایف</h3>
+          <p>کارت‌ها را بین ستون‌ها بکشید. هر کارت مالک، برچسب و ددلاین خودش را دارد و تاریخ‌ها خودکار به تقویم می‌روند.</p>
+        </article>
+
+        <article class="feature reveal">
+          <span class="f-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4.5L15 13l4.5-6"/></svg>
+          </span>
+          <h3>گزارش‌های آماده</h3>
+          <p>گزارش هفتگی بدون کار دستی ساخته می‌شود: چه چیزی تحویل شد، چه چیزی عقب افتاد و چرا. مناسب برای جلسه‌ی دوشنبه.</p>
+        </article>
+
+        <article class="feature reveal">
+          <span class="f-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6.5h16v10H9l-5 3.5v-13.5z"/><path d="M8 10.5h8M8 13.5h5"/></svg>
+          </span>
+          <h3>گفت‌وگو روی همان کار</h3>
+          <p>هر بحث کنار کارت خودش می‌ماند. دیگر کسی نمی‌پرسد «قرار بود این را کی انجام دهد؟»</p>
+        </article>
+
+        <article class="feature reveal">
+          <span class="f-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.4 2.9-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><path d="M16 5.5a3 3 0 010 6M17.5 14.5c2 .5 3.1 2 3.5 4.5"/></svg>
+          </span>
+          <h3>دسترسی بر اساس نقش</h3>
+          <p>کارفرما فقط پیشرفت را می‌بیند، تیم فقط کارهای خودش را. سطح دسترسی را در سه کلیک تنظیم کنید.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Numbers ──────────────────────────────────────────── -->
+  <section class="section numbers" id="numbers">
+    <div class="container numbers-grid">
+      <div class="metric reveal"><b>۴۱٪</b><span>کاهش زمان جلسه‌های وضعیت در سه ماه اول</span></div>
+      <div class="metric reveal"><b>۵ دقیقه</b><span>از ثبت‌نام تا اولین تخته‌ی فعال</span></div>
+      <div class="metric reveal"><b>۹۹٫۹٪</b><span>آپ‌تایم سرویس در دوازده ماه گذشته</span></div>
+    </div>
+  </section>
+
+  <!-- ── Pricing ──────────────────────────────────────────── -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="sec-head center">
+        <p class="kicker">قیمت‌ها</p>
+        <h2>قیمت شفاف، بدون غافلگیری.</h2>
+        <p class="sec-sub">به‌ازای هر تیم، نه هر نفر. اعضای تیم را بدون هزینه‌ی اضافه دعوت کنید.</p>
+
+        <div class="cycle" role="group" aria-label="دوره‌ی پرداخت">
+          <button type="button" class="cycle-btn is-on" data-cycle="monthly" aria-pressed="true">ماهانه</button>
+          <button type="button" class="cycle-btn" data-cycle="annual" aria-pressed="false">سالانه <span>۲۰٪ تخفیف</span></button>
+        </div>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>پایه</h3>
+          <p class="plan-for">برای تیم‌های کوچک و پروژه‌ی اول.</p>
+          <p class="price"><span data-monthly="۲۹۰٬۰۰۰" data-annual="۲۳۲٬۰۰۰">۲۹۰٬۰۰۰</span><small>تومان / ماه</small></p>
+          <p class="billed" data-monthly="پرداخت ماهانه" data-annual="معادل ماهانه، پرداخت سالانه">پرداخت ماهانه</p>
+          <ul class="checks">
+            <li>تا ۵ کاربر</li>
+            <li>۱۰ پروژه‌ی فعال</li>
+            <li>تخته و وظایف</li>
+            <li>گزارش هفتگی</li>
+          </ul>
+          <a class="btn btn-ghost full" href="#signup">شروع رایگان</a>
+        </article>
+
+        <article class="plan popular reveal">
+          <p class="tag">پیشنهاد ما</p>
+          <h3>حرفه‌ای</h3>
+          <p class="plan-for">برای تیمی که هر هفته تحویل می‌دهد.</p>
+          <p class="price"><span data-monthly="۵۹۰٬۰۰۰" data-annual="۴۷۲٬۰۰۰">۵۹۰٬۰۰۰</span><small>تومان / ماه</small></p>
+          <p class="billed" data-monthly="پرداخت ماهانه" data-annual="معادل ماهانه، پرداخت سالانه">پرداخت ماهانه</p>
+          <ul class="checks">
+            <li>کاربر نامحدود</li>
+            <li>پروژه‌ی نامحدود</li>
+            <li>گزارش لحظه‌ای</li>
+            <li>گفت‌وگو روی هر کار</li>
+            <li>یکپارچه‌سازی با تقویم</li>
+          </ul>
+          <a class="btn full" href="#signup">شروع رایگان</a>
+        </article>
+
+        <article class="plan reveal">
+          <h3>سازمانی</h3>
+          <p class="plan-for">برای سازمان‌هایی با چند تیم.</p>
+          <p class="price"><span data-monthly="۱٬۲۹۰٬۰۰۰" data-annual="۱٬۰۳۲٬۰۰۰">۱٬۲۹۰٬۰۰۰</span><small>تومان / ماه</small></p>
+          <p class="billed" data-monthly="پرداخت ماهانه" data-annual="معادل ماهانه، پرداخت سالانه">پرداخت ماهانه</p>
+          <ul class="checks">
+            <li>همه‌ی امکانات حرفه‌ای</li>
+            <li>ورود یکپارچه (SSO)</li>
+            <li>نقش‌های سفارشی</li>
+            <li>دسترسی به API</li>
+            <li>پشتیبانی اختصاصی</li>
+          </ul>
+          <a class="btn btn-ghost full" href="#signup">گفت‌وگو با فروش</a>
+        </article>
+      </div>
+      <p class="fineprint">قیمت‌ها به تومان و بدون مالیات بر ارزش افزوده است. در پلن سالانه، مبلغ یک‌جا دریافت می‌شود.</p>
+    </div>
+  </section>
+
+  <!-- ── Quotes ───────────────────────────────────────────── -->
+  <section class="section quotes">
+    <div class="container quotes-grid">
+      <blockquote class="quote reveal">
+        <p>«قبل از مانا، وضعیت هر پروژه را در سه گروه واتساپ می‌پرسیدیم. حالا فقط تخته را باز می‌کنیم و همه‌چیز همان‌جاست.»</p>
+        <footer><span class="av" aria-hidden="true">س</span><div><b>سارا احمدی</b><small>مدیر محصول، همراه‌ک</small></div></footer>
+      </blockquote>
+      <blockquote class="quote reveal">
+        <p>«گزارش هفتگی‌ای که خودش ساخته می‌شود، تنها گزارشی است که کل تیم واقعاً می‌خواند.»</p>
+        <footer><span class="av" aria-hidden="true">د</span><div><b>دانیال مهر</b><small>بنیان‌گذار، توسکا</small></div></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ── FAQ ──────────────────────────────────────────────── -->
+  <section class="section" id="faq">
+    <div class="container faq-grid">
+      <div class="sec-head flush">
+        <p class="kicker">سؤالات</p>
+        <h2>قبل از این‌که بپرسید.</h2>
+        <p class="sec-sub">جواب سؤالتان اینجا نبود؟ <a class="inline-link" href="#signup">برایمان بنویسید</a> — یک آدم واقعی در همان روز جواب می‌دهد.</p>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>راه‌اندازی چقدر طول می‌کشد؟</summary>
+          <p>کمتر از پنج دقیقه. ثبت‌نام می‌کنید، فضای کاری ساخته می‌شود، اعضا را با ایمیل دعوت می‌کنید و اولین تخته را می‌سازید.</p>
+        </details>
+        <details>
+          <summary>اطلاعات ما کجا ذخیره می‌شود؟</summary>
+          <p>روی سرورهای داخلی با نسخه‌پشتیبان روزانه. دسترسی کارکنان ما به داده‌ها محدود و ثبت می‌شود.</p>
+        </details>
+        <details>
+          <summary>فاکتور رسمی صادر می‌کنید؟</summary>
+          <p>بله. در پلن‌های حرفه‌ای و سازمانی، فاکتور رسمی با مهر و امضا صادر می‌شود و از پنل قابل دانلود است.</p>
+        </details>
+        <details>
+          <summary>اگر تیم ما بزرگ‌تر شد چه می‌شود؟</summary>
+          <p>پلن را ارتقا می‌دهید و همان داده‌ها و تخته‌ها سر جایشان می‌مانند. هیچ مهاجرتی لازم نیست.</p>
+        </details>
+        <details>
+          <summary>برای استارتاپ‌ها تخفیف دارید؟</summary>
+          <p>بله — ۵۰٪ تخفیف سال اول برای تیم‌های زیر ۱۰ نفر. کافی است از ایمیل شرکت‌تان پیام بدهید.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ──────────────────────────────────────────────── -->
+  <section class="cta">
+    <div class="container cta-inner" id="signup">
+      <h2>امروز تخته‌ی اول را بسازید.</h2>
+      <p>به ایمیل کاری‌تان لینک ورود می‌فرستیم. بدون نصب، بدون آموزش اجباری.</p>
+      <div class="cta-actions">
+        <a class="btn btn-saffron" href="#signup">ساخت فضای کاری</a>
+        <a class="btn btn-ghost-light" href="#pricing">مقایسه‌ی پلن‌ها</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────── -->
+<footer class="site-foot">
+  <div class="container foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="#"><span class="logo-mark" aria-hidden="true">م</span><span class="logo-text">مانا</span></a>
+      <p>مدیریت کار تیمی برای تیم‌هایی که کمتر جلسه می‌خواهند و بیشتر تحویل می‌دهند.</p>
+    </div>
+    <nav aria-label="محصول"><h4>محصول</h4><a href="#features">امکانات</a><a href="#pricing">قیمت‌ها</a><a href="#">تغییرات</a><a href="#">وضعیت سرویس</a></nav>
+    <nav aria-label="شرکت"><h4>شرکت</h4><a href="#">درباره‌ی ما</a><a href="#">فرصت‌های شغلی</a><a href="#">وبلاگ</a><a href="#">تماس</a></nav>
+    <nav aria-label="قانونی"><h4>قانونی</h4><a href="#">حریم خصوصی</a><a href="#">شرایط استفاده</a><a href="#">قرارداد سطح سرویس</a></nav>
+  </div>
+  <div class="container foot-bottom">
+    <p>© <span id="year">۱۴۰۵</span> مانا</p>
+    <p class="mono">پروژه‌ی نمونه — شرکت واقعی نیست</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

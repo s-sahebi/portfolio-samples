@@ -1,0 +1,81 @@
+/* ─────────────────────────────────────────────────────────
+   1. Profile config — THIS IS THE ONLY BLOCK YOU NEED TO EDIT
+   ───────────────────────────────────────────────────────── */
+const PROFILE = {
+  name: { en: "Your Name", fa: "نام شما" },
+  email: "REPLACE@example.com",
+  lang: "en" // "en" or "fa"
+};
+
+/* ─────────────────────────────────────────────────────────
+   2. Language switch (EN ⇄ FA) with RTL + persistence
+   ───────────────────────────────────────────────────────── */
+const root = document.documentElement;
+const toggle = document.getElementById("langToggle");
+const STORAGE_KEY = "hub-lang";
+
+function applyLang(lang) {
+  root.lang = lang;
+  root.dir = lang === "fa" ? "rtl" : "ltr";
+
+  // every element with data-en / data-fa swaps its text
+  document.querySelectorAll("[data-en]").forEach((el) => {
+    const value = el.dataset[lang];
+    if (value) el.textContent = value;
+  });
+
+  document.getElementById("brandName").textContent = PROFILE.name[lang];
+  document.getElementById("footName").textContent = PROFILE.name[lang];
+  toggle.textContent = lang === "en" ? "FA" : "EN";
+  toggle.setAttribute("aria-label", lang === "en" ? "تغییر زبان به فارسی" : "Switch language to English");
+  document.title =
+    lang === "fa"
+      ? "نمونه‌کارها — پورتفولیوی فرانت‌اند"
+      : "Work Samples — Front-end Portfolio";
+
+  try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+}
+
+let saved = PROFILE.lang;
+try { saved = localStorage.getItem(STORAGE_KEY) || PROFILE.lang; } catch (_) {}
+applyLang(saved === "fa" ? "fa" : "en");
+
+toggle.addEventListener("click", () => {
+  applyLang(root.lang === "en" ? "fa" : "en");
+});
+
+/* ─────────────────────────────────────────────────────────
+   3. Small niceties
+   ───────────────────────────────────────────────────────── */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// mailto links follow the configured email
+document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+  if (a.textContent.trim() === "REPLACE@example.com") a.textContent = PROFILE.email;
+  a.href = `mailto:${PROFILE.email}`;
+});
+
+// subtle entry animation for cards (respects reduced motion via CSS)
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.animate(
+            [
+              { opacity: 0, transform: "translateY(14px)" },
+              { opacity: 1, transform: "translateY(0)" }
+            ],
+            { duration: 420, easing: "cubic-bezier(.2,.7,.3,1)", fill: "backwards" }
+          );
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  document.querySelectorAll(".card").forEach((card, i) => {
+    card.style.animationDelay = `${i * 60}ms`;
+    io.observe(card);
+  });
+}

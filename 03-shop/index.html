@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaveh — Objects for slow living</title>
+<meta name="description" content="Kaveh storefront demo: filterable product grid, live search, cart drawer with quantity logic and localStorage persistence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-ceramics" viewBox="0 0 48 48">
+    <path d="M9 21h30c0 8.5-6.7 15-15 15S9 29.5 9 21z"/>
+    <path d="M19 36v4h10v-4M14 14c2-3 5-4 10-4s8 1 10 4"/>
+  </symbol>
+  <symbol id="i-textiles" viewBox="0 0 48 48">
+    <path d="M6 18c5-5 9-5 14 0s9 5 14 0 5-3 8-1"/>
+    <path d="M6 27c5-5 9-5 14 0s9 5 14 0 5-3 8-1"/>
+    <path d="M6 36c5-5 9-5 14 0s9 5 14 0 5-3 8-1"/>
+  </symbol>
+  <symbol id="i-prints" viewBox="0 0 48 48">
+    <rect x="8" y="8" width="32" height="32" rx="2"/>
+    <path d="M8 31l8-8 6 6 5-5 13 13"/>
+    <circle cx="31" cy="18" r="3"/>
+  </symbol>
+  <symbol id="i-lighting" viewBox="0 0 48 48">
+    <path d="M14 9h20l6 14H8L14 9z"/>
+    <path d="M24 23v13M18 40h12"/>
+  </symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24">
+    <path d="M5 8h14l-1.2 11.2a1.6 1.6 0 01-1.6 1.4H7.8a1.6 1.6 0 01-1.6-1.4L5 8z"/>
+    <path d="M9 8V6.2A3.2 3.2 0 0112.2 3h.6A3.2 3.2 0 0116 6.2V8"/>
+  </symbol>
+</svg>
+
+<p class="ticker">Free shipping over $120 · Carbon-neutral delivery · 30-day returns</p>
+
+<!-- ── Header ─────────────────────────────────────────────── -->
+<header class="site-head">
+  <div class="container head-row">
+    <a class="logo" href="#">
+      <span>kaveh</span>
+      <small>objects for slow living</small>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#shop">Shop</a>
+      <a href="#shop">Journal</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="head-tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg>
+        <span class="sr-only">Search products</span>
+        <input id="q" type="search" placeholder="Search objects" autocomplete="off">
+      </label>
+
+      <button class="cart-btn" id="cartBtn" type="button" aria-haspopup="dialog" aria-controls="cartDrawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bag"/></svg>
+        <span class="cart-label">Cart</span>
+        <b class="count" id="cartCount" aria-live="polite">0</b>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <section class="hero container">
+    <div class="hero-copy">
+      <p class="eyebrow">Winter edit — 2026</p>
+      <h1>Objects that make a room feel <em>unhurried</em>.</h1>
+      <p class="hero-sub">Hand-thrown ceramics, washed linen and small-run prints from workshops we visit ourselves. Made in small batches, meant for daily use.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#shop">Shop the edit</a>
+        <a class="link" href="#shop">All categories <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="hero-facts">
+        <li><b>140+</b><span>makers</span></li>
+        <li><b>12</b><span>countries</span></li>
+        <li><b>4.9</b><span>avg. rating</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="tile tile-1"><svg viewBox="0 0 48 48"><use href="#i-ceramics"/></svg><span>Ceramics</span></div>
+      <div class="tile tile-2"><svg viewBox="0 0 48 48"><use href="#i-lighting"/></svg><span>Lighting</span></div>
+      <div class="tile tile-3"><svg viewBox="0 0 48 48"><use href="#i-textiles"/></svg><span>Textiles</span></div>
+      <p class="tile-note">shot in Isfahan<br><b>35.7° N</b></p>
+    </div>
+  </section>
+
+  <!-- ── Shop ─────────────────────────────────────────────── -->
+  <section class="shop container" id="shop">
+    <div class="shop-head">
+      <div>
+        <h2>Shop all</h2>
+        <p id="resultCount">12 objects</p>
+      </div>
+
+      <div class="shop-tools">
+        <div class="chips" role="group" aria-label="Filter by category">
+          <button class="chip is-on" data-cat="all" aria-pressed="true">All</button>
+          <button class="chip" data-cat="ceramics" aria-pressed="false">Ceramics</button>
+          <button class="chip" data-cat="textiles" aria-pressed="false">Textiles</button>
+          <button class="chip" data-cat="prints" aria-pressed="false">Prints</button>
+          <button class="chip" data-cat="lighting" aria-pressed="false">Lighting</button>
+        </div>
+
+        <label class="sort">
+          <span class="sr-only">Sort products</span>
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="empty" hidden>
+      <p>Nothing matches that yet.</p>
+      <button class="btn btn-ghost" id="clearFilters" type="button">Clear filters</button>
+    </div>
+  </section>
+
+  <!-- ── About strip ──────────────────────────────────────── -->
+  <section class="about container" id="about">
+    <div class="about-grid">
+      <div>
+        <p class="eyebrow">Our rule</p>
+        <h2>If it won't survive ten years of dishwashing, we don't stock it.</h2>
+      </div>
+      <div class="about-cols">
+        <div><h3>Small batches</h3><p>Every maker ships under 200 pieces a season, so nothing is made to be thrown away.</p></div>
+        <div><h3>Fair prices</h3><p>Makers set their own price. We publish our margin on every product page.</p></div>
+        <div><h3>Repair first</h3><p>Chips and cracks? Send a photo and we will repair or replace it, free.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────── -->
+<footer class="site-foot">
+  <div class="container foot-top">
+    <div class="foot-brand">
+      <a class="logo" href="#"><span>kaveh</span><small>objects for slow living</small></a>
+      <p>Studio 4, Chahar Bagh, Isfahan<br>Open Thu–Sat, 10:00–18:00</p>
+    </div>
+
+    <div class="news">
+      <h3>One letter a month</h3>
+      <p>New makers, restocks, and the occasional studio visit. No noise.</p>
+      <form class="news-form" id="news" novalidate>
+        <label class="sr-only" for="newsEmail">Email address</label>
+        <input id="newsEmail" type="email" placeholder="you@email.com" autocomplete="email" required>
+        <button class="btn btn-sm" type="submit">Join</button>
+      </form>
+    </div>
+
+    <nav class="foot-nav" aria-label="Footer">
+      <div><h4>Shop</h4><a href="#shop">Ceramics</a><a href="#shop">Textiles</a><a href="#shop">Prints</a><a href="#shop">Lighting</a></div>
+      <div><h4>Help</h4><a href="#about">Shipping</a><a href="#about">Returns</a><a href="#about">Repairs</a><a href="#about">Contact</a></div>
+    </nav>
+  </div>
+
+  <div class="container foot-bottom">
+    <p>© <span id="year">2026</span> Kaveh Studio</p>
+    <p class="mono">Demo project — no real orders are placed</p>
+  </div>
+</footer>
+
+<!-- ── Cart drawer ────────────────────────────────────────── -->
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <header class="drawer-head">
+    <div>
+      <h2 id="cartTitle">Your cart</h2>
+      <p id="drawerCount">0 items</p>
+    </div>
+    <button class="icon-btn" id="closeCart" type="button" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+
+  <div class="drawer-body" id="cartItems"></div>
+  <footer class="drawer-foot" id="cartFoot"></footer>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
