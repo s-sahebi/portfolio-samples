@@ -2,8 +2,9 @@
    1. Profile config — THIS IS THE ONLY BLOCK YOU NEED TO EDIT
    ───────────────────────────────────────────────────────── */
 const PROFILE = {
-  name: { en: "Your Name", fa: "نام شما" },
-  email: "REPLACE@example.com",
+  name: { en: "S. Sahebi", fa: "S. Sahebi" },
+  email: "", // no public email — contact goes through GitHub
+  github: "https://github.com/s-sahebi",
   lang: "en" // "en" or "fa"
 };
 
@@ -49,11 +50,12 @@ toggle.addEventListener("click", () => {
    ───────────────────────────────────────────────────────── */
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// mailto links follow the configured email
-document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
-  if (a.textContent.trim() === "REPLACE@example.com") a.textContent = PROFILE.email;
-  a.href = `mailto:${PROFILE.email}`;
-});
+// mailto links follow the configured email (skipped when no email is set)
+if (PROFILE.email) {
+  document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+    a.href = `mailto:${PROFILE.email}`;
+  });
+}
 
 // subtle entry animation for cards (respects reduced motion via CSS)
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
