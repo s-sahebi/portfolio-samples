@@ -2,9 +2,10 @@
    1. Profile config — THIS IS THE ONLY BLOCK YOU NEED TO EDIT
    ───────────────────────────────────────────────────────── */
 const PROFILE = {
-  name: { en: "S. Sahebi", fa: "S. Sahebi" },
-  email: "", // no public email — contact goes through GitHub
+  name: { en: "Sepehr Sahebi", fa: "سپهر صاحبی" },
+  email: "", // add an address here to enable mailto links
   github: "https://github.com/s-sahebi",
+  linkedin: "https://www.linkedin.com/in/sepehr-sahebi-16739290/",
   lang: "en" // "en" or "fa"
 };
 
@@ -31,8 +32,8 @@ function applyLang(lang) {
   toggle.setAttribute("aria-label", lang === "en" ? "تغییر زبان به فارسی" : "Switch language to English");
   document.title =
     lang === "fa"
-      ? "نمونه‌کارها — پورتفولیوی فرانت‌اند"
-      : "Work Samples — Front-end Portfolio";
+      ? "سپهر صاحبی — نمونه‌کارهای فرانت‌اند"
+      : "Sepehr Sahebi — Front-end Portfolio";
 
   try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
 }
