@@ -3,7 +3,8 @@
    ───────────────────────────────────────────────────────── */
 const PROFILE = {
   name: { en: "Sepehr Sahebi", fa: "سپهر صاحبی" },
-  email: "Spr.sahebi24@gmail.com",
+  // Split on purpose: the full address never appears in the HTML source.
+  email: { user: "Spr.sahebi24", domain: "gmail.com" },
   github: "https://github.com/s-sahebi",
   linkedin: "https://www.linkedin.com/in/sepehr-sahebi-16739290/",
   lang: "en" // "en" or "fa"
@@ -52,11 +53,14 @@ toggle.addEventListener("click", () => {
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // mailto links follow the configured email (skipped when no email is set)
-if (PROFILE.email) {
-  document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
-    a.href = `mailto:${PROFILE.email}`;
+// Email links are built on click, so scrapers never see a mailto: in the source.
+document.querySelectorAll("[data-email]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const { user, domain } = PROFILE.email;
+    window.location.href = `mailto:${user}@${domain}`;
   });
-}
+});
 
 // subtle entry animation for cards (respects reduced motion via CSS)
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
