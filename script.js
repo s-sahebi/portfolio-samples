@@ -3,7 +3,7 @@
    ───────────────────────────────────────────────────────── */
 const PROFILE = {
   name: { en: "Sepehr Sahebi", fa: "سپهر صاحبی" },
-  email: "", // add an address here to enable mailto links
+  email: "Spr.sahebi24@gmail.com",
   github: "https://github.com/s-sahebi",
   linkedin: "https://www.linkedin.com/in/sepehr-sahebi-16739290/",
   lang: "en" // "en" or "fa"
